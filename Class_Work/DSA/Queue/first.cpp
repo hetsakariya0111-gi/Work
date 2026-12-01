@@ -11,9 +11,10 @@ int main(){
   q.push(30);
   q.push(40);
   q.push(50);
-
+ 
   q.pop();
 
+  
   q.pop();
 
   q.empty();
