@@ -22,6 +22,36 @@ void insert(int data){
     }
 }
 
+void deleteNode(){
+    arr[0]= arr[arr.size()-1];
+    arr.pop_back();
+    
+    int currentIndex = 0;
+    while(currentIndex < arr.size()){
+        int largest = currentIndex;
+        
+        int leftChild = 2 * currentIndex + 1;
+        int rightChild = 2 * currentIndex + 2;
+        
+            if(arr[largest] < arr[leftChild] && leftChild < arr.size()){
+            largest = leftChild;
+        }
+        
+        if(arr[largest] < arr[rightChild] && rightChild < arr.size()){
+            largest = rightChild;
+        }
+        
+        
+        
+        
+        swap(arr[currentIndex],arr[largest]);
+        if(largest == currentIndex){
+            break;
+        }
+        currentIndex = largest;
+    }
+}
+
 void display(){
     for(int i = 0; i < arr.size(); i++){
         cout << arr[i] << " ";
@@ -40,6 +70,8 @@ int main()
         cin >> data;
     };
     
+    display();
+    deleteNode();
     display();
 
     return 0;
