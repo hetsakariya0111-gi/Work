@@ -14,8 +14,6 @@ class Node {
   }
 };
 
-int nodeCount = 0;
-
 Node* createBinaryTree(){
   int rootKiValue;
   cout << "Enter Root Ki Value: " << endl;
@@ -24,18 +22,16 @@ Node* createBinaryTree(){
     if(rootKiValue == -1){
         return nullptr;
     }
-
-    nodeCount++;
     
   Node* root = new Node(rootKiValue);
   // cout << root -> rootValue << endl;
   // cout << root -> left << endl;
   // cout << root -> right << endl;
 
-   cout << "Enter value fro left child of node value: " << rootKiValue << endl;
+   cout << "Enter value for left child of node value: " << rootKiValue << endl;
    root -> left = createBinaryTree();
     
-   cout << "Enter value fro right child of node value: " << rootKiValue << endl;
+   cout << "Enter value for right child of node value: " << rootKiValue << endl;
    root -> right = createBinaryTree();
 
    return root;
@@ -45,8 +41,6 @@ Node* createBinaryTree(){
 int main(){
 
   createBinaryTree();
-
-  cout << "Total Nodes in the tree are : " << nodeCount << endl;
 
   return 0;
 }
