@@ -51,7 +51,7 @@ int main()
 	addEdge(g, 1,2);
 	addEdge(g, 2,5);
 	addEdge(g, 2,3);
-	addEdge(g, 1,4);
+	addEdge(g, 1,4); 
 	addEdge(g, 3,5);
 	addEdge(g, 3,6);
 	printGraph(g);
