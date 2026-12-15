@@ -2,9 +2,15 @@
 #include <vector>
 #include <list>
 #include <queue>
+#include <algorithm>
 using namespace std;
 
 void addEdge(vector<list<int>> &g, int x, int y) {
+    
+    int maxNode = max(x, y);
+    if(g.size() < maxNode){
+        g.resize(maxNode+1);
+    }
 	g[x].push_back(y);
 	g[y].push_back(x);
 }
@@ -47,16 +53,23 @@ int main()
 	int nodes;
 	cin >> nodes;
 	vector<list<int>> g(nodes);
-	addEdge(g, 0,1);
-	addEdge(g, 1,2);
-	addEdge(g, 2,5);
+	addEdge(g, 0,10);
+	addEdge(g, 10,2);
+	addEdge(g, 2,4);
 	addEdge(g, 2,3);
-	addEdge(g, 1,4); 
-	addEdge(g, 3,5);
-	addEdge(g, 3,6);
+	addEdge(g, 2,50); 
+	addEdge(g, 50,60);
+	addEdge(g, 60,7);
+	addEdge(g, 7,8);
+	addEdge(g, 8,10);
+	addEdge(g, 8,9);
+	addEdge(g, 9,11);
+	addEdge(g, 11,12);
 	printGraph(g);
+	
+	cout << "BFS Traversal :" << " ";
 
-  bfsTraversal(g, 7);
+  bfsTraversal(g, g.size());
 
 	return 0;
 }
