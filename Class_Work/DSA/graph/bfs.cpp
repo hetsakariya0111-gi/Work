@@ -18,7 +18,7 @@ void addEdge(vector<list<int>> &g, int x, int y) {
 void printGraph(vector<list<int>> g) {
 	for(int i = 0; i < g.size(); i++) {
 		cout << "Neighbours of node: " << i << " ";
-		for(int n : g[i]) {
+		for(int n : g[i]) { 
 			cout << n << " ";
 		}
 		cout << endl;
@@ -47,6 +47,17 @@ void bfsTraversal(vector<list<int>> g, int nodes){
   }
 }
 
+void dfsTraversal(int x, vector<list<int>> g, bool *dfsArr){
+    cout << x << " ";
+    dfsArr[x] = true;
+    
+    for(int n : g[x]){
+        if(!dfsArr[n]){
+            dfsTraversal(n, g, dfsArr);
+        }
+    }
+}
+
 int main()
 {
 	cout << "Enter number of nodes: " << endl;
@@ -61,15 +72,23 @@ int main()
 	addEdge(g, 50,60);
 	addEdge(g, 60,7);
 	addEdge(g, 7,8);
-	addEdge(g, 8,10);
+	addEdge(g, 8,15);
 	addEdge(g, 8,9);
 	addEdge(g, 9,11);
 	addEdge(g, 11,12);
-	printGraph(g);
+// 	printGraph(g);
 	
-	cout << "BFS Traversal :" << " ";
+	// cout << "BFS Traversal :" << " ";
 
-  bfsTraversal(g, g.size());
+  // bfsTraversal(g, g.size());
+  
+  // cout << endl;
+  
+  bool dfsArr[(int)g.size()] = {false};
+  
+  cout << "DFS Traversal :" << " ";
+  
+  dfsTraversal(0, g, dfsArr);
 
 	return 0;
 }
